@@ -4,6 +4,7 @@ import vosk
 import json
 import numpy as np
 from pathlib import Path
+import urllib.request
 
 BASE = Path(__file__).parent.parent
 MODEL_STT = str(BASE / "models/vosk-model-small-fr-0.22")
@@ -16,6 +17,44 @@ model = vosk.Model(MODEL_STT)
 rec_wake = vosk.KaldiRecognizer(model, SAMPLERATE)
 rec_question = vosk.KaldiRecognizer(model, SAMPLERATE)
 
+OLLAMA_URL = "http://192.168.100.205:11434"
+OLLAMA_MODEL = "mistral"
+
+def is_server_available():
+    try:
+        urllib.request.urlopen(OLLAMA_URL + "/api/tags", timeout=2)
+        return True
+    except:
+        return False
+
+def ask_ollama(question):
+    import json
+    data = json.dumps({
+        "model": OLLAMA_MODEL,
+        "prompt": question,
+	"system": "Tu es PAVAD, un assistant vocal personnel. Tu réponds toujours en français, de façon concise en 2-3 phrases maximum. Tu es direct et utile.",
+        "stream": False
+    }).encode()
+    req = urllib.request.Request(
+        OLLAMA_URL + "/api/generate",
+        data=data,
+        headers={"Content-Type": "application/json"}
+    )
+    response = urllib.request.urlopen(req, timeout=120)
+    result = json.loads(response.read())
+    return result["response"]
+
+def ask_local(question):
+    # fallback — on branchera llama.cpp ici plus tard
+    return "Je suis hors ligne, je ne peux pas répondre pour l'instant."
+
+def ask(question):
+    if is_server_available():
+        print("🌐 Serveur disponible — ollama")
+        return ask_ollama(question)
+    else:
+        print("📴 Hors ligne — fallback local")
+        return ask_local(question)
 
 def playsound(path):
 	data, sr = sf.read(path)
@@ -62,4 +101,7 @@ with sd.RawInputStream(samplerate=SAMPLERATE, blocksize=BLOCKSIZE, dtype='int16'
 				audio = listen_question()
 				print("Moi: ", audio)
 				if audio:
-					speak(f"Tu as dis: {audio}")
+					reponse = ask(audio)
+					print(f"Réponse : {reponse}")
+					speak(reponse)
+
