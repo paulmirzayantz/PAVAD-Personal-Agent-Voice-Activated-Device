@@ -1,3 +1,5 @@
+<h1 align="center>WORK IN PROGRESS</h1>
+
 # PAVAD — Personal Agent Voice Activated Device
 
 > A fully offline, portable, open-source voice assistant running on Raspberry Pi 5.  
@@ -100,8 +102,8 @@ PAVAD/
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/IllIllIllIllIlI/PAVAD.git
-cd PAVAD
+git clone https://github.com/paulmirzayantz/PAVAD-Personal-Agent-Voice-Activated-Device.git
+cd PAVAD-Personal-Agent-Voice-Activated-Device
 ```
 
 ### 2. Install system dependencies
