@@ -1,4 +1,4 @@
-<h1 align="center>WORK IN PROGRESS</h1>
+# <h1 align="center>WORK IN PROGRESS</h1>
 
 # PAVAD — Personal Agent Voice Activated Device
 
