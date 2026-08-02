@@ -1,0 +1,6 @@
+vosk
+sounddevice
+soundfile
+piper-tts
+numpy
+huggingface_hub
