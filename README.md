@@ -100,7 +100,7 @@ PAVAD/
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/YOUR_USER/PAVAD.git
+git clone https://github.com/IllIllIllIllIlI/PAVAD.git
 cd PAVAD
 ```
 
