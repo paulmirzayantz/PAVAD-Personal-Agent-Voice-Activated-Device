@@ -125,8 +125,6 @@ pip install -r requirements.txt
 ### 4. Download models
 
 ```bash
-pip install huggingface_hub
-
 # Vosk STT model (French)
 python3 -c "
 from huggingface_hub import hf_hub_download
@@ -159,7 +157,7 @@ make -j4
 ### 6. Run PAVAD
 
 ```bash
-cd ~/PAVAD
+cd ~/PAVAD-Personal-Agent-Voice-Activated-Device
 source venv/bin/activate
 python3 script/main.py
 ```
