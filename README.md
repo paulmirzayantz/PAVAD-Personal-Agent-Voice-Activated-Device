@@ -2,9 +2,6 @@
 
 # PAVAD — Personal Agent Voice Activated Device
 
-> A fully offline, portable, open-source voice assistant running on Raspberry Pi 5.  
-> No cloud. No Google. No Amazon. Just you and the Pi.
-
 ---
 
 ## What this is 
