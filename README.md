@@ -2,8 +2,6 @@
 
 # PAVAD — Personal Agent Voice Activated Device
 
----
-
 ## What this is 
 
 PAVAD is a personal side project — a voice assistant that runs entirely on a Raspberry Pi 5, no internet connection required.
