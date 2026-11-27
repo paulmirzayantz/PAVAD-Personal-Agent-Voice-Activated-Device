@@ -7,16 +7,14 @@
 
 ---
 
-## What is this
+## What this is 
 
 PAVAD is a personal side project — a voice assistant that runs entirely on a Raspberry Pi 5, no internet connection required.
 
-You talk. It understands. It answers. Everything stays on the device.
-
 **Target use cases:**
-- Quick calculations in the field (concrete, materials, conversions)
-- Offline conversational assistant
-- Foundation for a future rugged portable device (construction site, hiking, kids)
+- Quick calculations in the field (ex: conversions)
+- Conversation
+- Cool extent for it would be a rugged portable device (construction site, hiking, kids)
 
 ---
 
@@ -26,13 +24,12 @@ You talk. It understands. It answers. Everything stays on the device.
 |-----------|------------|
 | Hardware | Raspberry Pi 5 4GB |
 | OS | Raspberry Pi OS Lite 64-bit |
-| Language | Python 3.11+ |
 | Wake word | Vosk (keyword detection) |
 | STT | Vosk `vosk-model-small-fr-0.22` |
 | LLM | llama.cpp + Qwen2.5 1.5B Q4_K_M |
 | TTS | Piper `fr_FR-upmc-medium` |
 | Audio | Bluetooth / USB-C headset |
-| Memory | SQLite3 *(coming soon)* |
+| Memory | SQLite3 *(wip)* |
 
 ---
 
@@ -42,7 +39,7 @@ You talk. It understands. It answers. Everything stays on the device.
 Listening continuously
         │
         ▼
-  Wake word detected?  ──No──▶ keep listening
+  Wake word detected?  ──No──▶ keeps listening
         │
        Yes
         │
@@ -54,13 +51,13 @@ Listening continuously
   STT — Vosk transcribes
         │
         ▼
-  LLM — Qwen2.5 responds
+  LLM — model responds
         │
         ▼
   TTS — Piper synthesizes
         │
         ▼
-  Audio played in headset
+  Audio played in wireless earbud or headset
         │
         ▼
   Back to listening
@@ -79,8 +76,8 @@ PAVAD/
 │   └── ptt.py           # wake word detection
 ├── models/              # STT, TTS, LLM models (not versioned)
 ├── assets/              # sounds, static files
-├── config/              # user profile YAML (coming soon)
-├── logs/                # JSON logs (coming soon)
+├── config/              # user profile YAML (wip)
+├── logs/                # JSON logs (wip)
 ├── docs/
 │   ├── architecture.md
 │   └── latency.md
@@ -94,8 +91,7 @@ PAVAD/
 
 ### Prerequisites
 
-- Raspberry Pi 5 (4GB minimum)
-- Raspberry Pi OS Lite 64-bit
+- 2-4GB of ram minimum
 - Headset with microphone (Bluetooth or USB-C)
 - Python 3.11+
 
@@ -180,7 +176,7 @@ WAKE_WORD = "your_word"  # any word Vosk recognizes reliably
 - [x] Offline STT with Vosk
 - [x] Offline TTS with Piper
 - [x] Full wake word → question → voice response pipeline
-- [ ] Local LLM with llama.cpp + Qwen2.5
+- [x] Local LLM with llama.cpp + Qwen2.5
 - [ ] Conversational memory with SQLite
 - [ ] User profiles via YAML
 - [ ] Calculation modules (concrete, materials)
@@ -207,7 +203,7 @@ WAKE_WORD = "your_word"  # any word Vosk recognizes reliably
 |------|---------|
 | Vosk STT small FR | ~1s |
 | Piper TTS upmc medium | ~1.5s |
-| Qwen2.5 1.5B Q4 LLM | TBD |
+| Qwen2.5 1.5B Q4 LLM | between 1-4s |
 
 ---
 
