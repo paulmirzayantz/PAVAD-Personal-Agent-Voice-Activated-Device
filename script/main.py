@@ -1,10 +1,11 @@
-import sounddevice as sd
-import soundfile as sf
-import vosk
 import json
 import numpy as np
 from pathlib import Path
+import subprocess, tempfile, os
+import sounddevice as sd
+import soundfile as sf
 import urllib.request
+import vosk
 
 BASE = Path(__file__).parent.parent
 MODEL_STT = str(BASE / "models/vosk-model-small-fr-0.22")
@@ -28,7 +29,6 @@ def is_server_available():
         return False
 
 def ask_ollama(question):
-    import json
     data = json.dumps({
         "model": OLLAMA_MODEL,
         "prompt": question,
@@ -74,7 +74,6 @@ def listen_question():
 					return text
 
 def speak(text):
-	import subprocess, tempfile, os
 	with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
 		tmp = f.name
 	subprocess.run(
